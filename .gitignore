@@ -57,6 +57,14 @@ typings/
 # dotenv environment variables file
 .env
 
-# next.js build output
+# Next.js / TypeScript output
 .next
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Playwright output
+/test-results/
+/playwright-report/
+
 .claude

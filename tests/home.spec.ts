@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test'
 
 test('首页从例题引导到下载与使用，不单列费用说明', async ({ page }) => {
 	await page.goto('/')
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/先弄清孩子卡在哪，\s*再帮他把这一类题练会。/)
-	const start = page.getByRole('region', { name: '从你手边的一道题开始' })
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^作业不会辅导，孩子习题不会做，\s*试试 OhMyHomeWork$/)
+	const start = page.getByRole('region', { name: '想拿一道题试试？' })
 	await expect(start).toBeVisible()
 	await expect(page.getByRole('heading', { name: '费用说明' })).toHaveCount(0)
 	await start.getByRole('link', { name: '查看下载与使用' }).click()
@@ -38,7 +38,7 @@ test('静态 404 在系统浅色模式下保留可读导航', async ({ page }) =
 	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(5, 5, 5)')
 	await expect(page.getByRole('navigation').getByRole('link', { name: '例题' })).toHaveCSS('color', 'rgb(245, 244, 238)')
 	await page.getByRole('main').getByRole('link', { name: '回到首页' }).click()
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/先弄清孩子卡在哪，\s*再帮他把这一类题练会。/)
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^作业不会辅导，孩子习题不会做，\s*试试 OhMyHomeWork$/)
 })
 
 test('下载与首页共用浅色主题，例题详情保留深色主题', async ({ page }) => {
@@ -52,7 +52,7 @@ test('下载与首页共用浅色主题，例题详情保留深色主题', async
 		await expect(features).toHaveCSS('color', color)
 		await features.click()
 		await expect(page).toHaveURL(/\/#features$/)
-		await expect(page.getByRole('heading', { name: '卡点分析与分步讲解视频' })).toBeVisible()
+		await expect(page.getByRole('heading', { name: '看看这题还能怎么讲' })).toBeVisible()
 	}
 })
 

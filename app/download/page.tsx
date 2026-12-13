@@ -7,13 +7,13 @@ export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
 	title: '下载与使用',
-	description: '查看 OhMyHomeWork 的 macOS（Apple Silicon）、Windows（x64）和 Android 下载选项，了解如何开始使用。',
+	description: '下载 OhMyHomeWork 的 macOS（Apple Silicon）、Windows（x64）或 Android 版。这里也有 Mac 版的安装和设置步骤。',
 }
 
 const UNRELEASED = {
-	macos: '目前没有可用的 Apple Silicon（M 系列）DMG。',
-	windows: '目前没有可用的 Windows x64 安装包。',
-	android: '当前发布没有可用的 Android APK。',
+	macos: 'M 系列 Mac 的安装包还没发布。',
+	windows: 'Windows x64 的安装包还没发布。',
+	android: '这个版本暂时没有 Android 安装包。',
 }
 
 export default async function DownloadPage() {
@@ -22,23 +22,23 @@ export default async function DownloadPage() {
 		<div data-marketing="download">
 			<header className={styles.hero}>
 				<div className={`${styles.heading} frame`}>
-					<p className="eyebrow">[ 04 / DOWNLOAD ]</p>
+					<p className="eyebrow">OhMyHomeWork</p>
 					<h1>下载与使用</h1>
-					<p className="hero-lead">选择适合设备的安装包，也可以先看公开例题。</p>
+					<p className="hero-lead">按设备选安装包。如果你用的是 Mac，下面有安装和设置的步骤。</p>
 				</div>
 			</header>
 			<div className={`${styles.content} frame`}>
 				<div className={styles.platforms}>
 					{buildDownloadCards(releases).map(({ id, label, download }, index) => (
 						<article className={styles.platform} aria-labelledby={`platform-${id}`} key={id}>
-							<p className="eyebrow">[ 0{index + 1} / PLATFORM ]</p>
+							<p className="eyebrow">[ 0{index + 1} ]</p>
 							<h2 id={`platform-${id}`}>{label}</h2>
 							{download ? <>
 								<p className={styles.status}>版本 {download.version}</p>
 								<p>{download.details}</p>
 								<a className={styles.downloadLink} href={download.url}>{download.label} <span aria-hidden="true">↗</span></a>
 							</> : <>
-								<p className={styles.status}>尚未开放下载</p>
+								<p className={styles.status}>暂时不能下载</p>
 								<p>{UNRELEASED[id]}</p>
 							</>}
 						</article>
@@ -46,29 +46,27 @@ export default async function DownloadPage() {
 				</div>
 				<section className="section-band" id="pricing" aria-labelledby="pricing-title">
 					<div className="band-heading">
-						<p className="eyebrow">[ PRICING ]</p>
 						<h2 id="pricing-title">费用说明</h2>
 					</div>
 					<div className="band-copy">
-						<p><strong>App 尚未定价。</strong> 官网例题和讲解视频都可以直接看，无需 API Key。</p>
-						<p>macOS 试用版的模型功能需要填写模型服务商提供的 API Key。识别题目、分析解法或生成视频讲解稿时，模型服务商可能收费。费用按服务商的规则收取，与 App 定价无关。</p>
+						<p><strong>App 还没定价。</strong> 官网上的例题和讲解视频可以直接看，不用填 API Key。</p>
+						<p>如果你想用 Mac 试用版识别题目、分析解法或生成视频讲解稿，需要先填模型服务商给你的 API Key。用这些功能时，服务商可能会按自己的规则收费。这笔费用和 App 定价是两回事。</p>
 					</div>
 				</section>
 				<section className={`section-band ${styles.guide}`} aria-labelledby="get-started">
 					<div className="band-heading">
-						<p className="eyebrow">[ QUICK START / macOS ]</p>
-						<h2 id="get-started">拿到安装包后，怎么用？</h2>
+						<p className="eyebrow">第一次使用</p>
+						<h2 id="get-started">怎么用？</h2>
 					</div>
 					<div className="band-copy">
 						<ol>
-							<li><strong>安装。</strong> 打开下载的 Apple Silicon DMG，将 OhMyHomeWork 拖到「应用程序」。不需要另外安装渲染工具。</li>
-							<li><strong>配置模型。</strong> 从 App 菜单进入「模型设置」，选择支持图片的模型，填入该服务商的 API Key。</li>
-							<li><strong>录入第一道题。</strong> 拍照或输入题目文字，确认题意后再开始分析，查看卡点、解题步骤和讲解视频。</li>
+							<li><strong>装好 App。</strong></li>
+							<li><strong>填好 API Key。</strong> 在 App 菜单里打开「模型设置」，选一个支持图片的模型，填入对应服务商的 API Key。</li>
+							<li><strong>试一道题。</strong> 拍照或手动输入题目，核对题目没问题再开始分析。你可以看孩子可能卡在哪一步，也可以看解题步骤和讲解视频。</li>
 						</ol>
-						<p>尚未配置模型时，可运行菜单中的「离线渲染自检」，用固定示例检查渲染环境，不会分析新题。</p>
 					</div>
 				</section>
-				<a className="back-link" href="/#examples"><span aria-hidden="true">← </span>先看公开例题</a>
+				<a className="back-link" href="/#examples"><span aria-hidden="true">← </span>先看看例题</a>
 			</div>
 		</div>
 	)

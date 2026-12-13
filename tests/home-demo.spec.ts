@@ -1,16 +1,17 @@
 import { expect, test } from '@playwright/test'
 
 const steps = [
-	['导入题目', '01-import'], ['核对识别结果', '02-confirm'], ['查看可能的卡点', '03-stuck'],
-	['查看分步讲解', '04-video'], ['生成专项模拟卷', '10-paper'], ['查看 A4 学生卷', '12-a4'],
+	['导入题目', '01-import'], ['核对题目', '02-confirm'], ['看看容易错在哪', '03-stuck'],
+	['跟着视频讲一遍', '04-video'], ['出一份同类题练习', '10-paper'], ['预览 A4 试卷', '12-a4'],
 ] as const
-const features = ['卡点分析与分步讲解视频', '薄弱点回顾与专项模拟卷']
+const features = ['看看这题还能怎么讲', '出一份同类题练习']
 
 test('首页先展示可切换的图文演示，再展示功能和例题', async ({ page }) => {
 	await page.goto('/')
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/先弄清孩子卡在哪，\s*再帮他把这一类题练会。/)
-	await page.getByRole('link', { name: '看一次完整演示' }).click()
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^作业不会辅导，孩子习题不会做，\s*试试 OhMyHomeWork$/)
+	await page.getByRole('link', { name: '看操作演示' }).click()
 	await expect(page).toHaveURL(/#demo$/)
+	await expect(page.getByRole('heading', { name: '鸡兔同笼问题', exact: true })).toBeVisible()
 	expect(await page.locator('main section[id]').evaluateAll(elements => elements.map(element => element.id))).toEqual(['demo', 'features', 'examples'])
 	await expect(page.locator('#demo video')).toHaveCount(0)
 	await expect(page.locator('#features article h3')).toHaveText(features)
@@ -52,7 +53,7 @@ test('桌面悬停才显示箭头，可依序手动查看六步演示', async ({
 	}
 	await expect(next).toBeDisabled()
 	await prev.click()
-	await expect(heading).toHaveText('生成专项模拟卷')
+	await expect(heading).toHaveText('出一份同类题练习')
 	await expect(demo).toContainText(/把多出的脚数直接当成兔子数.*生成模拟卷.*试题.*参考答案.*PDF/)
 	await page.getByRole('navigation').getByRole('link', { name: '例题', exact: true }).hover()
 	await expect(prev).toHaveCSS('opacity', '0')
@@ -64,7 +65,7 @@ test('左右箭头让说明和截图一起从正确方向平滑滑入', async ({
 	const demo = page.locator('#demo')
 	const heading = demo.getByRole('heading', { level: 3 })
 	await heading.hover()
-	for (const [button, title, direction] of [['下一步', '核对识别结果', 1], ['上一步', '导入题目', -1]] as const) {
+	for (const [button, title, direction] of [['下一步', '核对题目', 1], ['上一步', '导入题目', -1]] as const) {
 		await demo.getByRole('button', { name: button }).click()
 		await expect(heading).toHaveText(title)
 		const movement = await heading.evaluate(element => {
@@ -105,10 +106,10 @@ test('键盘可操作箭头，焦点在按钮上时不自动跳步', async ({ pa
 	await expect(next).toBeFocused()
 	await expect(next).toHaveCSS('opacity', '1')
 	await page.keyboard.press('Enter')
-	await expect(demo.getByRole('heading', { level: 3 })).toHaveText('核对识别结果')
+	await expect(demo.getByRole('heading', { level: 3 })).toHaveText('核对题目')
 	await expect(next).toBeFocused()
 	await page.clock.runFor(3_500)
-	await expect(demo.getByRole('heading', { level: 3 })).toHaveText('核对识别结果')
+	await expect(demo.getByRole('heading', { level: 3 })).toHaveText('核对题目')
 	await page.keyboard.press('Shift+Tab')
 	await page.keyboard.press('Enter')
 	await expect(demo.getByRole('heading', { level: 3 })).toHaveText('导入题目')
@@ -168,15 +169,15 @@ test('第 4 步原位播放讲解，不被轮播打断，切走即停止', async
 	await video.evaluate(element => (element as HTMLVideoElement).play())
 	await expect.poll(() => video.evaluate(element => (element as HTMLVideoElement).currentTime)).toBeGreaterThan(0)
 	await page.clock.runFor(3_500)
-	await expect(current).toHaveText('查看分步讲解')
+	await expect(current).toHaveText('跟着视频讲一遍')
 	const playing = (await video.elementHandle())!
 	await demo.getByRole('button', { name: '下一步' }).press('Enter')
-	await expect(current).toHaveText('生成专项模拟卷')
+	await expect(current).toHaveText('出一份同类题练习')
 	await expect.poll(() => playing.evaluate(element => (element as HTMLVideoElement).paused)).toBe(true)
 	await expect(video).toHaveCount(0)
 	await page.getByRole('navigation').getByRole('link', { name: '例题', exact: true }).focus()
 	await page.clock.runFor(3_100)
-	await expect(current).toHaveText('查看 A4 学生卷')
+	await expect(current).toHaveText('预览 A4 试卷')
 })
 
 test('悬停时可手动选步，移开鼠标后自动切到下一步', async ({ page }) => {
@@ -234,7 +235,7 @@ test('脚本加载期间先展示首步，按钮就绪后第一次点击即可�
 	}
 	await expect(next).toHaveCSS('opacity', '1')
 	await next.click()
-	await expect(current).toHaveText('核对识别结果')
+	await expect(current).toHaveText('核对题目')
 })
 
 test('截图加载失败时，操作说明和切换仍可用', async ({ page }) => {
@@ -245,7 +246,7 @@ test('截图加载失败时，操作说明和切换仍可用', async ({ page }) 
 	const next = demo.getByRole('button', { name: '下一步' })
 	await next.click()
 	await next.click()
-	await expect(demo.getByRole('heading', { name: '查看可能的卡点' })).toBeVisible()
+	await expect(demo.getByRole('heading', { name: '看看容易错在哪' })).toBeVisible()
 	await expect(demo).toContainText('每 2 只脚')
 })
 

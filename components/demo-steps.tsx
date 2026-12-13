@@ -79,7 +79,7 @@ export default function DemoSteps() {
 				onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocused(false) }}>
 				<header className={styles.header}>
 					<p>操作演示 <span aria-hidden="true">·</span> 初一数学</p>
-					<h2 id="demo-title">一道题，从讲懂到练会</h2>
+					<h2 id="demo-title">鸡兔同笼问题</h2>
 				</header>
 				<div className={styles.viewport} data-backward={direction === -1 || undefined}
 					aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
@@ -98,12 +98,12 @@ export default function DemoSteps() {
 								<div className={styles.stage}>
 									{'video' in step ? (
 										<video src={step.video} poster={`/demo/${step.id}.webp`} controls={!exiting} playsInline preload="none"
-											width={1280} height={720} aria-label="一道题的分步讲解动画"
+											width={1280} height={720} aria-label="鸡兔同笼的讲解动画"
 											ref={exiting ? undefined : pauseOnDetach}
 											onPlay={exiting ? undefined : () => setLessonPlaying(true)}
 											onPause={() => setLessonPlaying(false)} onEnded={() => setLessonPlaying(false)}
 											onError={() => setLessonPlaying(false)}>
-											当前浏览器无法播放视频，可阅读本步的文字说明。
+											浏览器不支持播放这段视频，可以看这一步的文字讲解。
 										</video>
 									) : (
 										// eslint-disable-next-line @next/next/no-img-element
@@ -125,7 +125,7 @@ export default function DemoSteps() {
 					</button>
 				</div>
 			</div>
-			<p className={styles.note}>示例数据，分析和生成结果已预先准备。</p>
+			<p className={styles.note}>这是事先做好的演示，不会实时分析题目或生成练习卷。</p>
 			<noscript>
 				<style>{'#demo [data-demo-controls] { display: none; }'}</style>
 				<ol className={styles.transcript} aria-label="全部演示步骤">

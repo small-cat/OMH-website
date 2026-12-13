@@ -22,7 +22,7 @@ export default async function ExamplePage({ params }: PageProps) {
 	return (
 		<article className="example-detail frame">
 			<header className="example-head">
-				<p className="eyebrow">[ {example.number} / {example.grade}{example.subject} / 公开演示 ]</p>
+				<p className="eyebrow">[ {example.number} / {example.grade}{example.subject} ]</p>
 				<h1>{example.title}</h1>
 				<a className="back-link" href="/#examples"><span aria-hidden="true">← </span>返回全部例题</a>
 			</header>
@@ -37,19 +37,19 @@ export default async function ExamplePage({ params }: PageProps) {
 				<h3>怎么讲</h3><p>{example.explanation}</p>
 			</section>
 			<section className="example-section" aria-labelledby="analysis">
-				<h2 id="analysis">逐步分析</h2>
+				<h2 id="analysis">解题步骤</h2>
 				<ol>{example.steps.map(step => <li key={step}>{step}</li>)}</ol>
 				<p className="example-conclusion"><strong>{example.conclusion}</strong></p>
 			</section>
 			<section className="example-section" aria-labelledby="video">
 				<h2 id="video">讲解视频</h2>
-				<p id="video-description">无口播动画。视频中的关键推导也可以在上方「逐步分析」阅读。</p>
+				<p id="video-description">这段动画没有配音。可以对照上面的「解题步骤」一起看。</p>
 				<video
 					controls playsInline preload="none" width={1280} height={720}
 					src={`/examples/${example.slug}.mp4`} poster={`/examples/${example.slug}.webp`}
 					aria-labelledby="video" aria-describedby="video-description"
 				>
-					当前浏览器无法播放视频，请查看上方的逐步分析。
+					浏览器不支持播放这段视频，往上翻就能看到文字讲解。
 				</video>
 			</section>
 		</article>

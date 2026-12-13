@@ -5,14 +5,14 @@ import styles from './home.module.css'
 
 const features = [
 	{
-		number: '01', title: '卡点分析与分步讲解视频', image: '/demo/03-stuck.webp',
-		lead: '知道孩子卡在哪，才知道怎么换个讲法。',
-		body: '拍照或输入题目，按年级查看常见卡点和讲法，再用分步视频把关键一步讲清楚。软件给出可能的卡点，家长可以标记孩子这次实际遇到的那一个。',
+		number: '01', title: '看看这题还能怎么讲', image: '/demo/03-stuck.webp',
+		lead: '先看看同年级的孩子容易在哪一步出错。',
+		body: '拍照或输入题目，App 会按年级给出可能的卡点和分步讲解视频。问清孩子是哪一步没想通，再把那一步标记下来。',
 	},
 	{
-		number: '02', title: '薄弱点回顾与专项模拟卷', image: '/demo/10-paper.webp',
-		lead: '把今天卡过的地方，变成下次要练的题。',
-		body: '回看标记过的卡点与原题，选定练习范围生成专项模拟卷。学生卷与参考答案可分别导出为 A4 PDF，核对后再打印。',
+		number: '02', title: '出一份同类题练习', image: '/demo/10-paper.webp',
+		lead: '哪一步还没弄懂，就找类似的题再练练。',
+		body: '回看标记过的地方和当时的题目，选好要练的内容，就能出一份练习卷。学生卷和答案可以分开下载，都是 A4 大小的 PDF，核对后就能打印。',
 	},
 ]
 
@@ -22,12 +22,11 @@ export default function HomePage() {
 			<div className={styles.intro}>
 				<section className={`${styles.hero} frame`} aria-labelledby="hero-title">
 					<p className={styles.kicker}>给家长的作业辅导工具</p>
-					<h1 id="hero-title">先弄清孩子卡在哪，<br /><em>再帮他把这一类题练会。</em></h1>
-					<p className={styles.lead}>用一道题，找到可以换个讲法的那一步，再把实际卡点变成有针对性的练习。</p>
+					<h1 id="hero-title">作业不会辅导，孩子习题不会做，<br /><em>试试 OhMyHomeWork</em></h1>
 					<p className={styles.scope}>小学至初中数学 <span>·</span> 初二至初三物理 <span>·</span> 初三化学</p>
 					<div className={styles.actions}>
-						<a className={styles.primary} href="#demo">看一次完整演示 <span aria-hidden="true">↓</span></a>
-						<a className={styles.secondary} href="#features">了解两项功能 <span aria-hidden="true">↓</span></a>
+						<a className={styles.primary} href="#demo">看操作演示 <span aria-hidden="true">↓</span></a>
+						<a className={styles.secondary} href="#features">看看能做什么 <span aria-hidden="true">↓</span></a>
 					</div>
 				</section>
 				<section className={`${styles.demo} frame`} id="demo" aria-labelledby="demo-title">
@@ -36,14 +35,14 @@ export default function HomePage() {
 			</div>
 			<section className={`${styles.features} frame`} id="features" aria-labelledby="features-title">
 				<div className={styles.sectionHeading}>
-					<p className={styles.kicker}>两项主要功能</p>
-					<h2 id="features-title">先把这道题讲懂，再练同一类题</h2>
+					<p className={styles.kicker}>功能</p>
+					<h2 id="features-title">陪孩子做题时，能帮上什么忙？</h2>
 				</div>
 				<div className={styles.featureGrid}>
 					{features.map(feature => (
 						<article key={feature.number} className={styles.card}>
 							<div className={styles.cardCopy}>
-								<p className={styles.kicker}>{feature.number} / {feature.number === '01' ? '讲懂' : '练会'}</p>
+								<p className={styles.kicker}>{feature.number} / {feature.number === '01' ? '讲题' : '练习'}</p>
 								<h3>{feature.title}</h3>
 								<p className={styles.cardLead}>{feature.lead}</p>
 								<p>{feature.body}</p>
@@ -59,8 +58,8 @@ export default function HomePage() {
 			</section>
 			<ExampleShowcase examples={EXAMPLES} />
 			<section className={`${styles.start} frame`} aria-labelledby="start-title">
-				<h2 id="start-title">从你手边的一道题开始</h2>
-				<p>看看你的设备是否已开放下载，以及安装后怎么分析第一道题。</p>
+				<h2 id="start-title">想拿一道题试试？</h2>
+				<p>下载页能查到哪些设备可以安装，也有 Mac 版的上手步骤。</p>
 				<a className={styles.primary} href="/download/">查看下载与使用 <span aria-hidden="true">↗</span></a>
 			</section>
 		</div>

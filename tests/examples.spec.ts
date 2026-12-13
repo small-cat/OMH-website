@@ -59,7 +59,7 @@ test.describe('禁用 JavaScript 的静态详情', () => {
 			expect((await page.goto(`/examples/${slug}`))?.status()).toBe(200)
 			expect((await page.reload())?.status()).toBe(200)
 			const article = page.getByRole('article')
-			for (const name of ['题目', '孩子可能卡在哪', '怎么讲', '逐步分析', '讲解视频']) {
+			for (const name of ['题目', '孩子可能卡在哪', '怎么讲', '解题步骤', '讲解视频']) {
 				await expect(article.getByRole('heading', { name, exact: true })).toBeVisible()
 			}
 			await expect(article.locator('.example-conclusion')).toContainText(conclusion)
@@ -100,5 +100,5 @@ test('视频请求失败仍可阅读完整解法', async ({ page }) => {
 	await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.error !== null)).toBe(true)
 	await expect(page.getByRole('article')).toContainText('DE ∥ BC，且 DE = ½BC')
 	await expect(page.getByRole('heading', { name: '孩子可能卡在哪' })).toBeVisible()
-	await expect(page.getByRole('heading', { name: '逐步分析' })).toBeVisible()
+	await expect(page.getByRole('heading', { name: '解题步骤' })).toBeVisible()
 })

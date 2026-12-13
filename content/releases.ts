@@ -46,7 +46,7 @@ export function buildDownloadCards(releases: ReleaseByPlatform): readonly Downlo
 			id: 'android', label: 'Android',
 			download: android && androidUrl ? {
 				url: androidUrl.href, label: apk ? '下载 APK' : '前往应用商店', version: android.version.trim(),
-				details: apk ? '独立 APK · 请按发布页说明核对文件、系统要求和安装步骤。' : '商店版 · 请在商店页面查看设备支持情况。',
+				details: apk ? '这是单独下载的 APK。安装前，请允许外部来源应用。' : '从应用商店安装，设备能不能用，以商店页面为准。',
 			} : null,
 		},
 	]

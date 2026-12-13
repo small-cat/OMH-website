@@ -52,7 +52,7 @@ test('顶部不单列费用，下载与使用页仍明确说明费用', async ({
 		const header = document.querySelector('.site-header')!.getBoundingClientRect()
 		return section.getBoundingClientRect().top - header.bottom
 	})).toBeGreaterThanOrEqual(-1)
-	await expect(pricing).toContainText('App 尚未定价')
-	await expect(pricing).toContainText(/例题和讲解视频.*无需 API Key/)
-	await expect(pricing).toContainText(/模型服务商可能收费.*与 App 定价无关/)
+	await expect(pricing).toContainText('App 还没定价')
+	await expect(pricing).toContainText(/例题和讲解视频.*不用填 API Key/)
+	await expect(pricing).toContainText(/服务商可能会按自己的规则收费.*这笔费用和 App 定价是两回事/)
 })

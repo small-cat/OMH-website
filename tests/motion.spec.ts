@@ -12,7 +12,7 @@ for (const { width, reducedMotion } of [
 		await page.emulateMedia({ reducedMotion })
 		await page.goto('/')
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
-		await page.getByRole('link', { name: '看一次完整演示' }).click()
+		await page.getByRole('link', { name: '看操作演示' }).click()
 		await expect(page).toHaveURL(/#demo$/)
 		const demo = page.locator('#demo')
 		await expect(demo.getByRole('heading', { name: '导入题目' })).toBeVisible()
@@ -21,7 +21,7 @@ for (const { width, reducedMotion } of [
 		await expect(next).toHaveCSS('opacity', '1')
 		await expect(prev).toHaveCSS('opacity', '1')
 		await next.tap()
-		await expect(demo.getByRole('heading', { level: 3 })).toHaveText('核对识别结果')
+		await expect(demo.getByRole('heading', { level: 3 })).toHaveText('核对题目')
 		await prev.tap()
 		await expect(demo.getByRole('heading', { level: 3 })).toHaveText('导入题目')
 		const title = (await demo.getByRole('heading', { level: 3 }).boundingBox())!

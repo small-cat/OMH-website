@@ -1,10 +1,10 @@
-export type ExampleSlug = 'triangle-midsegment-proof' | 'series-parallel-circuit' | 'infer-molecular-formula'
+export type ExampleSlug = 'square-perpendicular-lines' | 'series-parallel-circuit' | 'infer-molecular-formula'
 
 export type Example = {
 	slug: ExampleSlug
 	number: '01' | '02' | '03'
 	subject: '数学' | '物理' | '化学'
-	grade: '初一' | '初二' | '初三'
+	grade: '五年级' | '初一' | '初二' | '初三'
 	title: string
 	prompt: string
 	stuck: string
@@ -18,20 +18,20 @@ export type Example = {
 
 export const EXAMPLES: readonly Example[] = [
 	{
-		slug: 'triangle-midsegment-proof', number: '01', subject: '数学', grade: '初二',
-		title: '三角形的中位线，怎么证明？',
-		prompt: '在三角形 ABC 中，D、E 分别是 AB、AC 的中点。证明 DE ∥ BC，且 DE = ½BC。',
-		stuck: '图上看起来是平行的，可题目只告诉我们 D、E 是中点。怎么用上这个条件？',
-		preview: '只有两个中点，怎么证明两条线平行？试着把 DE 延长到原来的两倍。',
-		explanation: '可以先问孩子：「D、E 都是中点，图上有哪些线段一样长？」再把 DE 延长到原来的两倍，连上 CF。回过头找找 △AED 和 △CEF 里有哪些边、哪些角相等。',
+		slug: 'square-perpendicular-lines', number: '01', subject: '数学', grade: '五年级',
+		title: '为什么 AE 和 BF 垂直？',
+		prompt: '如图，在正方形 ABCD 中，点 E 在边 BC 上，点 F 在边 CD 上，且 BE = CF。连接 AE、BF，交于点 P。求证：AE ⟂ BF。',
+		stuck: '看得出两条线像是成了直角，但不知道 BE = CF 和这个直角有什么关系。',
+		preview: '把正方形转 90°，看看点 E 和线段 AE 会转到哪里。',
+		explanation: '可以画一张一模一样的图，叠在原图上，绕正方形的中心顺时针转四分之一圈。让孩子先跟着点 B 走，再看看点 E 落在了哪里。',
 		steps: [
-			'延长 DE 到点 F，使 EF = DE，连接 CF。E 是 AC 的中点，所以 AE = CE。',
-			'∠AED 和 ∠CEF 是对顶角，大小相等。加上 AE = CE、DE = FE，就能用边角边（SAS）证明 △AED ≌ △CEF。',
-			'两个三角形全等，所以 AD = CF、∠ADE = ∠CFE。这两个内错角相等，说明 AD ∥ CF。D 是 AB 的中点，DB = AD，所以 DB 与 CF 平行且等长。',
-			'四边形 DBCF 的一组对边平行且等长，因此它是平行四边形。于是 DF ∥ BC，且 DF = BC。因为 DF = 2DE，就得到 DE ∥ BC、DE = ½BC。',
+			'把正方形绕中心顺时针转 90°。A 转到 B，B 转到 C，边 BC 就转到了边 CD 上。',
+			'E 原来在 BC 上，转过后就落在 CD 上。它和 B 一起转，两点间的距离没变，所以转过后的 E 离 C 还是 BE 那么远。因为 BE = CF，E 正好转到 F。',
+			'A 转到 B，E 转到 F，所以线段 AE 正好转到线段 BF 上。',
+			'AE 的方向转了 90° 才变成 BF 的方向，所以两条线段在交点 P 成直角。',
 		],
-		conclusion: 'DE ∥ BC，且 DE = ½BC。',
-		posterAlt: '三角形 ABC 中，D 是 AB 的中点，E 是 AC 的中点，图中已连接 DE。',
+		conclusion: 'AE ⟂ BF。',
+		posterAlt: '正方形 ABCD 中，E 在 BC 上，F 在 CD 上，BE 等于 CF，线段 AE 和 BF 相交于 P。',
 		questionFigure: true,
 	},
 	{

@@ -25,7 +25,7 @@ test('公开首页与详情只请求站点静态资源', async ({ page }) => {
 	const home = await page.goto('/')
 	expect(home?.status()).toBe(200)
 	const origin = new URL(page.url()).origin
-	for (const path of ['/examples/triangle-midsegment-proof/', '/examples/series-parallel-circuit/', '/examples/infer-molecular-formula/']) {
+	for (const path of ['/examples/square-perpendicular-lines/', '/examples/series-parallel-circuit/', '/examples/infer-molecular-formula/']) {
 		expect((await page.goto(path))?.status()).toBe(200)
 	}
 	expect(requests.some(url => url.pathname.endsWith('.webp'))).toBe(true)
@@ -44,7 +44,7 @@ test('静态 404 在系统浅色模式下保留可读导航', async ({ page }) =
 test('下载与首页共用浅色主题，例题详情保留深色主题', async ({ page }) => {
 	for (const [path, background, color] of [
 		['/download/', 'rgb(251, 252, 255)', 'rgb(21, 26, 50)'],
-		['/examples/triangle-midsegment-proof/', 'rgb(5, 5, 5)', 'rgb(245, 244, 238)'],
+		['/examples/square-perpendicular-lines/', 'rgb(5, 5, 5)', 'rgb(245, 244, 238)'],
 	]) {
 		await page.goto(path)
 		await expect(page.locator('body')).toHaveCSS('background-color', background)

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const cases = [
-	{ slug: 'triangle-midsegment-proof', conclusion: 'DE ∥ BC，且 DE = ½BC', figure: /三角形.*中点/ },
+	{ slug: 'square-perpendicular-lines', conclusion: 'AE ⟂ BF', figure: /正方形.*E.*F.*P/ },
 	{ slug: 'series-parallel-circuit', conclusion: /3 A.*1 A.*2 A.*6 V/, figure: /电路.*12 V/ },
 	{ slug: 'infer-molecular-formula', conclusion: 'C₂H₆O', figure: undefined },
 ] as const
@@ -16,6 +16,7 @@ test('首页显示三段带封面的视频，播放前不请求成片', async ({
 	await expect(page).toHaveURL(/#examples$/)
 	const showcase = page.locator('#examples')
 	await expect(showcase.locator('video[controls]:not([autoplay])')).toHaveCount(3)
+	await expect(showcase.getByRole('link').first()).toHaveAttribute('href', '/examples/square-perpendicular-lines/')
 	for (const { slug } of cases) {
 		const video = showcase.locator(`video[src="/examples/${slug}.mp4"]`)
 		await expect(video).toBeVisible()
@@ -33,7 +34,7 @@ for (const { slug, conclusion } of cases) {
 		await page.goto('/#examples')
 		const video = page.locator(`#examples video[src="/examples/${slug}.mp4"]`)
 		await expect(video).toBeVisible()
-		if (slug === 'triangle-midsegment-proof') {
+		if (slug === 'square-perpendicular-lines') {
 			await video.hover()
 			const size = (await video.boundingBox())!
 			// Center of Chrome's native play button, above the controls' bottom padding.
@@ -59,6 +60,11 @@ test.describe('禁用 JavaScript 的静态详情', () => {
 			expect((await page.goto(`/examples/${slug}`))?.status()).toBe(200)
 			expect((await page.reload())?.status()).toBe(200)
 			const article = page.getByRole('article')
+			if (slug === 'square-perpendicular-lines') {
+				await expect(article.getByRole('heading', { level: 1 })).toHaveText('为什么 AE 和 BF 垂直？')
+				await expect(article.getByText('五年级数学', { exact: false })).toBeVisible()
+				await expect(article.getByRole('region', { name: '解题步骤' })).toContainText('90°')
+			}
 			for (const name of ['题目', '孩子可能卡在哪', '怎么讲', '解题步骤', '讲解视频']) {
 				await expect(article.getByRole('heading', { name, exact: true })).toBeVisible()
 			}
@@ -94,11 +100,11 @@ for (const { slug } of cases) {
 }
 
 test('视频请求失败仍可阅读完整解法', async ({ page }) => {
-	await page.route('**/triangle-midsegment-proof.mp4', route => route.abort())
-	expect((await page.goto('/examples/triangle-midsegment-proof/'))?.status()).toBe(200)
+	await page.route('**/square-perpendicular-lines.mp4', route => route.abort())
+	expect((await page.goto('/examples/square-perpendicular-lines/'))?.status()).toBe(200)
 	const video = await startVideo(page)
 	await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.error !== null)).toBe(true)
-	await expect(page.getByRole('article')).toContainText('DE ∥ BC，且 DE = ½BC')
+	await expect(page.getByRole('article')).toContainText('AE ⟂ BF')
 	await expect(page.getByRole('heading', { name: '孩子可能卡在哪' })).toBeVisible()
 	await expect(page.getByRole('heading', { name: '解题步骤' })).toBeVisible()
 })

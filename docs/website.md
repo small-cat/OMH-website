@@ -29,10 +29,10 @@ pnpm build
 
 ## 开放真实下载
 
-每次生产构建从 [GitCode 最新发布 API](https://gitcode.com/api/v5/repos/EugeneWu/OhMyHomeWork-publication/releases/latest) 读取桌面版的版本、下载地址和 SHA-256。构建环境须能访问 GitCode；访客浏览器不请求该 API。接口不可用、缺少附件或数据无效时构建失败，不部署本次产物。构建只读取元数据，不下载或验证安装包文件。
+每次生产构建从 [GitCode 最新发布 API](https://gitcode.com/api/v5/repos/EugeneWu/OhMyHomeWork-publication/releases/latest) 读取版本、桌面版和 Android 下载地址，以及桌面版的 SHA-256。构建环境须能访问 GitCode；访客浏览器不请求该 API。接口不可用、版本无效、桌面版附件缺失或其数据无效时构建失败，不部署本次产物。构建只读取元数据，不下载或验证安装包文件。
 
 - **macOS 与 Windows**：在 [GitCode 发行页](https://gitcode.com/EugeneWu/OhMyHomeWork-publication/releases/latest) 更新 `body` 中的版本和 `OhMyHomeWork-arm64.dmg`、`OhMyHomeWork-setup-x64.exe` 两个固定文件名的附件，再重建并部署 `out/`。不必手改官网版本或摘要。重新部署前，`latest` 链接可能已指向新版，而旧页面仍显示上次构建的版本和摘要。
 - **发布验收**：官网链接不代表已完成签名、公证或安装验证。只公开通过发布验收的安装包，不要用 ad hoc 本地试用包替代公开附件。
-- **Android**：目前不展示下载按钮。有经过发布验收的完整产品后，再开放商店链接或 APK。
+- **Android**：同一发行页的 `OhMyHomeWork-arm64-v8a.apk` 附件会显示为「下载 APK」。附件缺失或下载地址无效时隐藏按钮，不影响桌面版下载。
 
 发布前在无登录状态核对链接指向正确的平台、版本和分发渠道，再重建、检查 `/download/`，最后部署静态目录。

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { loadLatestDesktopReleases } from '../../content/gitcode-release'
+import { loadLatestReleases } from '../../content/gitcode-release'
 import { buildDownloadCards } from '../../content/releases'
 import styles from './download.module.css'
 
@@ -7,24 +7,24 @@ export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
 	title: '下载与使用',
-	description: '下载 OhMyHomeWork 的 macOS（Apple Silicon）和 Windows（x64）安装包，查看 Android 发布状态及如何开始使用。',
+	description: '查看 OhMyHomeWork 的 macOS（Apple Silicon）、Windows（x64）和 Android 下载选项，了解如何开始使用。',
 }
 
 const UNRELEASED = {
 	macos: '目前没有可用的 Apple Silicon（M 系列）DMG。',
 	windows: '目前没有可用的 Windows x64 安装包。',
-	android: '开发工具已能在开发机上启动；Android 离线渲染尚未验证，也没有可公开分发的 APK。',
+	android: '当前发布没有可用的 Android APK。',
 }
 
 export default async function DownloadPage() {
-	const releases = await loadLatestDesktopReleases()
+	const releases = await loadLatestReleases()
 	return (
 		<div data-marketing="download">
 			<header className={styles.hero}>
 				<div className={`${styles.heading} frame`}>
 					<p className="eyebrow">[ 04 / DOWNLOAD ]</p>
 					<h1>下载与使用</h1>
-					<p className="hero-lead">下载 macOS 或 Windows 安装包，也可以先看公开例题。</p>
+					<p className="hero-lead">选择适合设备的安装包，也可以先看公开例题。</p>
 				</div>
 			</header>
 			<div className={`${styles.content} frame`}>

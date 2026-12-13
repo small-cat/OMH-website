@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.describe('无脚本下载页', () => {
 	test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
 
-	test('桌面安装包可直达，Android 没有下载按钮', async ({ page }) => {
+	test('桌面安装包和 Android APK 可直达', async ({ page }) => {
 		const gitcodeRequests: string[] = []
 		await page.route('**/*gitcode.com/**', route => {
 			gitcodeRequests.push(route.request().url())
@@ -26,18 +26,15 @@ test.describe('无脚本下载页', () => {
 			expect(url.pathname.split('/').at(-1)).toBe(filename)
 		}
 		const android = page.getByRole('article', { name: 'Android' })
-		await expect(android.getByText('尚未开放下载', { exact: true })).toBeVisible()
-		await expect(android.getByRole('link')).toHaveCount(0)
+		await expect(android.getByText(/^版本 \S/)).toBeVisible()
+		const apkHref = await android.getByRole('link', { name: '下载 APK', exact: true }).getAttribute('href')
+		const apkUrl = new URL(apkHref!)
+		expect(apkUrl.origin).toBe('https://gitcode.com')
+		expect(apkUrl.pathname.split('/').at(-1)).toBe('OhMyHomeWork-arm64-v8a.apk')
 		await expect(page.getByText('离线渲染自检', { exact: false })).toBeVisible()
 		expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0)
 		expect(gitcodeRequests).toEqual([])
 	})
-})
-
-test('Android 状态不把工具链准备说成已验证渲染', async ({ page }) => {
-	await page.goto('/download/')
-	const android = page.getByRole('article', { name: 'Android' })
-	await expect(android).toContainText('离线渲染尚未验证')
 })
 
 test('顶部不单列费用，下载与使用页仍明确说明费用', async ({ page }) => {

@@ -19,7 +19,7 @@ test.describe('无脚本下载页', () => {
 			const card = page.getByRole('article', { name: platform })
 			await expect(card.getByText(/^版本 \S/)).toBeVisible()
 			await expect(card).toContainText(architecture)
-			await expect(card.getByText(/SHA-256: [0-9a-f]{64}$/i)).toBeVisible()
+			await expect(card.getByText(/SHA-256/i)).toHaveCount(0)
 			const href = await card.getByRole('link', { name: `下载 ${extension}`, exact: true }).getAttribute('href')
 			const url = new URL(href!)
 			expect(url.origin).toBe('https://gitcode.com')

@@ -32,14 +32,14 @@ export function buildDownloadCards(releases: ReleaseByPlatform): readonly Downlo
 			id: 'macos', label: 'macOS',
 			download: macos && macUrl && validSha256(macos.sha256) ? {
 				url: macUrl.href, label: '下载 DMG', version: macos.version.trim(),
-				details: `Apple Silicon（M 系列） · SHA-256: ${macos.sha256}`,
+				details: 'Apple Silicon（M 系列）',
 			} : null,
 		},
 		{
 			id: 'windows', label: 'Windows',
 			download: windows && windowsUrl && validSha256(windows.sha256) ? {
 				url: windowsUrl.href, label: '下载 EXE', version: windows.version.trim(),
-				details: `x64 · SHA-256: ${windows.sha256}`,
+				details: 'x64',
 			} : null,
 		},
 		{

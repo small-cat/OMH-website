@@ -18,7 +18,9 @@ pnpm build
 
 ## 部署
 
-**只部署 `out/`**。托管须支持目录下的 `index.html`（包括 `/download/` 和 `/examples/<slug>/`），未知路径以 HTTP 404 返回导出的 `404.html`，不要重写为首页。MP4 须支持字节范围请求（`206 Partial Content`），否则浏览器无法拖动进度。
+**Vercel**：直接导入 Git 仓库，根目录使用仓库根目录，Framework Preset 选 Next.js。保留默认构建和输出设置；Vercel 会使用 `build` 脚本和 Next.js 的静态导出产物，无需添加 `vercel.json` 或环境变量。构建环境需要 Node.js 22+、pnpm 10+，并能访问下文的 GitCode API。
+
+**其他静态托管**：只部署 `out/`。托管须支持目录下的 `index.html`（包括 `/download/` 和 `/examples/<slug>/`），未知路径以 HTTP 404 返回导出的 `404.html`，不要重写为首页。MP4 须支持字节范围请求（`206 Partial Content`），否则浏览器无法拖动进度。
 
 ## 更新演示素材与例题
 
@@ -29,9 +31,9 @@ pnpm build
 
 ## 开放真实下载
 
-每次生产构建从 [GitCode 最新发布 API](https://gitcode.com/api/v5/repos/EugeneWu/OhMyHomeWork-publication/releases/latest) 读取版本、桌面版和 Android 下载地址，以及桌面版的 SHA-256。构建环境须能访问 GitCode；访客浏览器不请求该 API。接口不可用、版本无效、桌面版附件缺失或其数据无效时构建失败，不部署本次产物。构建只读取元数据，不下载或验证安装包文件。
+每次生产构建从 [GitCode 最新发布 API](https://gitcode.com/api/v5/repos/EugeneWu/OhMyHomeWork-publication/releases/latest) 读取版本、桌面版和 Android 下载地址，以及桌面版的 SHA-256。构建环境须能访问 GitCode；访客浏览器不请求该 API。接口不可用、版本无效、桌面版附件缺失或其数据无效时构建失败，不部署本次产物。构建只检查元数据（包括 SHA-256 的格式），不下载或验证安装包文件；下载页不显示摘要。
 
-- **macOS 与 Windows**：在 [GitCode 发行页](https://gitcode.com/EugeneWu/OhMyHomeWork-publication/releases/latest) 更新 `body` 中的版本和 `OhMyHomeWork-arm64.dmg`、`OhMyHomeWork-setup-x64.exe` 两个固定文件名的附件，再重建并部署 `out/`。不必手改官网版本或摘要。重新部署前，`latest` 链接可能已指向新版，而旧页面仍显示上次构建的版本和摘要。
+- **macOS 与 Windows**：在 [GitCode 发行页](https://gitcode.com/EugeneWu/OhMyHomeWork-publication/releases/latest) 更新 `body` 中的版本和 `OhMyHomeWork-arm64.dmg`、`OhMyHomeWork-setup-x64.exe` 两个固定文件名的附件，再重建并部署 `out/`。不必手改官网版本。重新部署前，`latest` 链接可能已指向新版，而旧页面仍显示上次构建的版本。
 - **发布验收**：官网链接不代表已完成签名、公证或安装验证。只公开通过发布验收的安装包，不要用 ad hoc 本地试用包替代公开附件。
 - **Android**：同一发行页的 `OhMyHomeWork-arm64-v8a.apk` 附件会显示为「下载 APK」。附件缺失或下载地址无效时隐藏按钮，不影响桌面版下载。
 
